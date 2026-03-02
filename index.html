@@ -13,6 +13,10 @@
 --accent:#2563eb;
 --text:#e2e8f0;
 --muted:#94a3b8;
+ --wyk:#166534;
+--lab:#1e3a8a;
+--cw:#0f766e;
+--proj:#9d174d;
 }
 
 body{
@@ -80,14 +84,12 @@ color:var(--muted);
 
 .event{
 position:absolute;
-left:70px;
-right:10px;
-background:var(--accent);
 border-radius:14px;
-padding:10px;
+padding:12px;
 font-size:13px;
 box-shadow:0 8px 18px rgba(0,0,0,0.35);
 overflow:hidden;
+color:white;
 }
 
 .event strong{
@@ -908,12 +910,35 @@ const duration=(ev.end-ev.start)/60000;
 const roomMatch=ev.summary.match(/\((.*?)\)/);
 const room=roomMatch?roomMatch[1]:"";
 
+const summaryLower = ev.summary.toLowerCase();
+
+let type="";
+let bgColor="var(--accent)";
+
+if(summaryLower.includes("wyk")){
+    type="Wykład";
+    bgColor="var(--wyk)";
+}
+else if(summaryLower.includes("lab")){
+    type="Laboratorium";
+    bgColor="var(--lab)";
+}
+else if(summaryLower.includes("ćw") || summaryLower.includes("cw")){
+    type="Ćwiczenia";
+    bgColor="var(--cw)";
+}
+else if(summaryLower.includes("proj")){
+    type="Projekt";
+    bgColor="var(--proj)";
+}
+
 const parts=ev.summary.split(" ");
 const subject=parts[0];
 const lecturer=parts[2]||"";
 
 const div=document.createElement("div");
 div.className="event";
+ div.style.background=bgColor;
 div.style.top=top+"px";
 div.style.height=height+"px";
 div.style.left=`calc(70px + ${leftPercent}%)`;
@@ -921,6 +946,7 @@ div.style.width=`calc(${widthPercent}% - 12px)`;
 
 div.innerHTML=`
 <strong>${subject}</strong>
+<small>${type}</small>
 <small>${lecturer}</small>
 <small>${ev.start.toLocaleTimeString("pl-PL",{hour:'2-digit',minute:'2-digit'})}
  - ${ev.end.toLocaleTimeString("pl-PL",{hour:'2-digit',minute:'2-digit'})}
@@ -986,4 +1012,5 @@ return div;
 </script>
 
 </body>
+
 </html>
